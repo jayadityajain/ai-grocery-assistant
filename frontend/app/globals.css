@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* White enamel with a deep-blue rim. The only other colours are the kitchen day dots (see components/ui.tsx). */
+@theme {
+  --color-ground: oklch(0.955 0.012 245);
+  --color-enamel: oklch(0.998 0.001 240);
+  --color-rim: oklch(0.37 0.14 264);
+  --color-rim-dark: oklch(0.3 0.12 264);
+  --color-ink: oklch(0.24 0.04 264);
+  --color-soft: oklch(0.47 0.035 260);
+  --color-line: oklch(0.885 0.016 250);
+  --color-wash: oklch(0.945 0.022 255);
+
+  --color-mon: oklch(0.5 0.17 255);
+  --color-tue: oklch(0.86 0.165 92);
+  --color-wed: oklch(0.55 0.2 27);
+  --color-thu: oklch(0.43 0.075 55);
+  --color-fri: oklch(0.52 0.13 150);
+  --color-sat: oklch(0.73 0.17 52);
+  --color-sun: oklch(0.22 0 0);
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --animate-rise: rise 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-blink: blink 1.2s ease-in-out infinite;
+}
+
+@layer base {
+  html { color-scheme: light; font-size: 16px; }
+  body { @apply bg-ground font-sans text-ink antialiased wrap-break-word; }
+  h1, h2, h3, .sign { font-stretch: 75%; font-weight: 700; letter-spacing: 0.002em; line-height: 1.1; }
+  button, a, summary, select, label { @apply cursor-pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--color-rim); outline-offset: 2px; }
+  dialog { @apply m-auto; }
+  dialog::backdrop { background: oklch(0.24 0.06 264 / 0.45); }
+}
+
+@utility enamel {
+  background: var(--color-enamel);
+  border: 3px solid var(--color-rim);
+  border-radius: 18px;
+}
+@utility field {
+  @apply min-h-11 w-full rounded-lg border border-soft/60 bg-enamel px-3 text-base outline-none placeholder:text-soft focus:border-rim focus:ring-2 focus:ring-rim/25;
+}
+@utility scroller {
+  position: relative; /* keeps the hidden screen-reader texts inside */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Printing gives the shopping list and nothing else. */
+@media print {
+  body { background: white; }
+  [data-noprint] { display: none !important; }
+  [data-print] { display: block !important; border: 0 !important; height: auto !important; overflow: visible !important; }
+  [data-print] * { overflow: visible !important; }
+  .print-flow { display: block !important; height: auto !important; }
+}
